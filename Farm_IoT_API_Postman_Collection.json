@@ -1,0 +1,466 @@
+{
+  "info": {
+    "_postman_id": "farm-iot-api",
+    "name": "Farm IoT System API",
+    "description": "Complete API documentation for Farm IoT Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_role_id\": 2,\n  \"username\": \"farmer_test\",\n  \"email\": \"farmer@test.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"firstname\": \"Test Farmer\",\n  \"tel\": \"0812345678\",\n  \"address\": \"123 Farm Road\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@system.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token', response.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Farm Categories",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/farm-categories",
+              "host": ["{{base_url}}"],
+              "path": ["farm-categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"พืชผักสวนครัว\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/farm-categories",
+              "host": ["{{base_url}}"],
+              "path": ["farm-categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/farm-categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["farm-categories", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"พืชผักออร์แกนิค\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/farm-categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["farm-categories", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/farm-categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["farm-categories", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Farms",
+      "item": [
+        {
+          "name": "Get All Farms",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/farms",
+              "host": ["{{base_url}}"],
+              "path": ["farms"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Farm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"farm_category_id\": 1,\n  \"user_id\": 2,\n  \"name\": \"ฟาร์มทดสอบ\",\n  \"description\": \"ฟาร์มสำหรับทดสอบระบบ\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/farms",
+              "host": ["{{base_url}}"],
+              "path": ["farms"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Farm",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/farms/1",
+              "host": ["{{base_url}}"],
+              "path": ["farms", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Farm",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ฟาร์มทดสอบอัปเดต\",\n  \"description\": \"อัปเดตคำอธิบายฟาร์ม\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/farms/1",
+              "host": ["{{base_url}}"],
+              "path": ["farms", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Farm",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/farms/1",
+              "host": ["{{base_url}}"],
+              "path": ["farms", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "IoT Devices",
+      "item": [
+        {
+          "name": "Get All Devices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/iot-devices",
+              "host": ["{{base_url}}"],
+              "path": ["iot-devices"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uuid\": \"test-device-123\",\n  \"farm_id\": 1,\n  \"description\": \"อุปกรณ์ทดสอบ\",\n  \"status\": \"active\",\n  \"measurement_unit\": \"Node-01\",\n  \"type\": \"Sensor\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/iot-devices",
+              "host": ["{{base_url}}"],
+              "path": ["iot-devices"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/iot-devices/1",
+              "host": ["{{base_url}}"],
+              "path": ["iot-devices", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"อุปกรณ์ทดสอบอัปเดต\",\n  \"status\": \"inactive\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/iot-devices/1",
+              "host": ["{{base_url}}"],
+              "path": ["iot-devices", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/iot-devices/1",
+              "host": ["{{base_url}}"],
+              "path": ["iot-devices", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MQTT Operations",
+      "item": [
+        {
+          "name": "Test MQTT Connection",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mqtt/test-connection",
+              "host": ["{{base_url}}"],
+              "path": ["mqtt", "test-connection"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Publish Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"farm/test/message\",\n  \"message\": \"Hello MQTT!\",\n  \"qos\": 1,\n  \"retain\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mqtt/publish",
+              "host": ["{{base_url}}"],
+              "path": ["mqtt", "publish"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Device Command",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"device_uuid\": \"accebadb-69c4-459a-b229-91cf6436d028\",\n  \"command\": \"Fan-Manual\",\n  \"value\": \"1\",\n  \"pin\": \"D1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mqtt/device-command",
+              "host": ["{{base_url}}"],
+              "path": ["mqtt", "device-command"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mqtt/device-status?device_uuid=accebadb-69c4-459a-b229-91cf6436d028",
+              "host": ["{{base_url}}"],
+              "path": ["mqtt", "device-status"],
+              "query": [
+                {
+                  "key": "device_uuid",
+                  "value": "accebadb-69c4-459a-b229-91cf6436d028"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
